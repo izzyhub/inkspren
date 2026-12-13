@@ -749,10 +749,6 @@ impl Device {
         self.serve_graphs_enabled = enabled;
     }
 
-    pub(super) fn has_wide_prefill(&self) -> bool {
-        self.wide.is_some()
-    }
-
     pub(super) fn set_live_device_capacity(&mut self, cap: Option<usize>, others: usize) {
         self.live_device_capacity = cap.map(|cap| (cap, others));
     }
@@ -1148,6 +1144,10 @@ impl Device {
         {
             false
         }
+    }
+
+    pub(super) fn has_wide_prefill(&self) -> bool {
+        self.wide.is_some()
     }
 
     pub(super) fn wide_prefill_bytes(

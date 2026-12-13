@@ -2,6 +2,13 @@
 
 #include "gpu_compat.h"
 
+// AMD compiler scheduling hint. CUDA needs no corresponding synchronization.
+#if defined(__HIP_DEVICE_COMPILE__) && defined(__AMDGCN__)
+#define INK_SCHED_BARRIER() __builtin_amdgcn_sched_barrier(0)
+#else
+#define INK_SCHED_BARRIER() ((void)0)
+#endif
+
 using uchar = unsigned char;
 using ushort = unsigned short;
 using uint = unsigned int;
